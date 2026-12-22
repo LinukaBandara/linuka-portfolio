@@ -10,6 +10,7 @@ import { Education } from "@/sections/education";
 import { GithubStats } from "@/sections/github";
 import { Hero } from "@/sections/hero";
 import { Projects } from "@/sections/projects";
+import { CaseStudies } from "@/sections/case-studies";
 import { Testimonials } from "@/sections/testimonials";
 
 export const Route = createFileRoute("/")({ component: Home });
@@ -25,6 +26,7 @@ function Home() {
         <Hero />
         <About />
         <Education />
+        <section className="section-shell border-t border-white/10" id="featured"><div className="mx-auto max-w-[1120px]"><p className="section-kicker">Selected products</p><h2 className="section-title mb-10">Intelligent products.</h2><CaseStudies featured/></div></section>
         <Projects />
         <Testimonials />
         <GithubStats />

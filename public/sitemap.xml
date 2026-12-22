@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://www.linukabandara.me/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://www.linukabandara.me/</loc></url>
+  <url><loc>https://www.linukabandara.me/work</loc></url>
+  <url><loc>https://www.linukabandara.me/about</loc></url>
+  <url><loc>https://www.linukabandara.me/expertise</loc></url>
+  <url><loc>https://www.linukabandara.me/resume</loc></url>
+  <url><loc>https://www.linukabandara.me/contact</loc></url>
+  <url><loc>https://www.linukabandara.me/work/insyx</loc></url>
+  <url><loc>https://www.linukabandara.me/work/domiq</loc></url>
+  <url><loc>https://www.linukabandara.me/work/echo-analytics</loc></url>
+  <url><loc>https://www.linukabandara.me/work/greenscope-ai</loc></url>
+  <url><loc>https://www.linukabandara.me/work/black8-pool</loc></url>
+  <url><loc>https://www.linukabandara.me/work/suranga-gems</loc></url>
+  <url><loc>https://www.linukabandara.me/work/dispatcharc</loc></url>
+  <url><loc>https://www.linukabandara.me/work/stackpick</loc></url>
+  <url><loc>https://www.linukabandara.me/work/arkpos</loc></url>
+  <url><loc>https://www.linukabandara.me/work/skillnote</loc></url>
+  <url><loc>https://www.linukabandara.me/work/arkii-devkit</loc></url>
+  <url><loc>https://www.linukabandara.me/work/bgs-agristock</loc></url>
 </urlset>
