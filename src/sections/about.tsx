@@ -6,7 +6,7 @@ import { Reveal } from "@/components/reveal";
 const tech = [
   "React", "Next.js", "Laravel", "HTML5", "CSS3", "JavaScript",
   "TypeScript", "C#", "ASP.NET Core", "Java", "Node.js", "Express.js", "PostgreSQL", "MySQL",
-  "Git", "GitHub", "Docker", "Vite", "REST APIs",
+  "Git", "GitHub", "Docker", "Vite", "REST APIs", "Python", "Pandas", "FastAPI", "scikit-learn",
 ];
 
 export function About() {
@@ -18,11 +18,11 @@ export function About() {
           <div>
             <p className="section-kicker">About me</p>
             <h2 className="section-title">
-  <span className="block">Developer, designer</span>
-  <span className="block">and quick learner.</span>
+  <span className="block">Software engineer</span>
+  <span className="block">and product builder.</span>
 </h2>
             <div className="mt-8 max-w-xl space-y-5 text-sm leading-7 text-zinc-500 md:text-[15px]">
-              <p>I&apos;m Linuka, a software engineering student focused on modern web applications, REST APIs, business systems and responsive digital experiences.</p>
+              <p>I&apos;m Linuka, a software engineering student focused on software products, business systems and applied AI and data analysis. My machine learning work includes reproducible evaluation and explicit model limitations.</p>
               <p>I like taking an idea from architecture and databases through to the final interface, keeping the workflow practical, the code maintainable and the visual result polished.</p>
             </div>
             <a href="https://github.com/LinukaBandara" target="_blank" rel="noreferrer" className="outline-pill mt-9">Explore my code</a>

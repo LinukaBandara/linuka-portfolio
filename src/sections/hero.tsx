@@ -36,14 +36,12 @@ export function Hero() {
         </div>
 
         <p className="hero-in hero-in-3 mt-6 max-w-2xl text-pretty text-sm leading-7 text-zinc-500 md:text-base">
-          I build practical full-stack products and expressive web experiences,
-          combining backend engineering, clean interfaces and a strong eye
-          for detail.
+          I build practical software products and intelligent digital experiences, combining full-stack engineering, applied machine learning and thoughtful interface design.
         </p>
 
         <div className="hero-in hero-in-3 mt-8 flex flex-wrap justify-center gap-3">
           <button
-            onClick={() => scrollToId("work")}
+            onClick={() => scrollToId("featured")}
             className="primary-pill"
           >
             View projects

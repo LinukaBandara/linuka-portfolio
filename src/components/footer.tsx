@@ -14,9 +14,9 @@ export function Footer() {
           <div>
             <p className="footer-label">Navigate</p>
             <div className="mt-4 grid gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-zinc-500">
-              <button onClick={() => scrollToId("about")} className="footer-link">About</button>
-              <button onClick={() => scrollToId("work")} className="footer-link">Projects</button>
-              <button onClick={() => scrollToId("github")} className="footer-link">GitHub</button>
+              <a href="/about" className="footer-link">About</a>
+              <a href="/work" className="footer-link">Projects</a>
+              <a href="/expertise" className="footer-link">Expertise</a><a href="/resume" className="footer-link">Resume</a><a href="/contact" className="footer-link">Contact</a>
             </div>
           </div>
           <div>
