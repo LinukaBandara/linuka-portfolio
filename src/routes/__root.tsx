@@ -5,9 +5,9 @@ import appCss from "../styles.css?url";
 import portfolioOverridesCss from "../portfolio-overrides.css?url";
 
 const APP_NAME = "Linuka Bandara";
-const TITLE = "Linuka Bandara | Software Engineer & Full-Stack Developer";
+const TITLE = "Linuka Bandara | Software Engineering, AI & Creative Web";
 const DESCRIPTION =
-  "Linuka Bandara is a software engineer and full-stack developer from Sri Lanka, building modern web applications, APIs and business systems with React, TypeScript, .NET and Node.js.";
+  "Linuka Kavishan Bandara showcases full-stack systems, applied AI and machine learning projects, and interactive digital experiences.";
 const SITE_URL = "https://www.linukabandara.me";
 const OG_IMAGE = `${SITE_URL}/og.jpg`;
 
@@ -65,7 +65,7 @@ export const Route = createRootRoute({
       { name: "description", content: DESCRIPTION },
       { name: "author", content: APP_NAME },
       { name: "robots", content: "index, follow" },
-      { name: "theme-color", content: "#080808" },
+      { name: "theme-color", content: "#080809" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: APP_NAME },
       { property: "og:title", content: TITLE },
@@ -84,7 +84,6 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-      { rel: "canonical", href: SITE_URL },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       {
         rel: "preconnect",
@@ -122,3 +121,4 @@ export const Route = createRootRoute({
     </html>
   ),
 });
+
