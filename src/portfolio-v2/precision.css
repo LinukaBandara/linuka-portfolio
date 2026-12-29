@@ -62,14 +62,14 @@ body {
 .pr-touch,
 .pr-detail h1 {
   font-family: Inter, Arial, sans-serif;
-  letter-spacing: -0.085em;
+  letter-spacing: -0.043em;
   font-weight: 900;
   line-height: 0.96;
   margin: 0;
 }
 .pr-hero h1 {
   font-size: min(10.9vw, 175px);
-  transform: scaleX(0.92);
+  transform: scaleX(0.89);
   transform-origin: left;
 }
 .pr-hero p {
@@ -212,6 +212,7 @@ body {
   perspective: 1200px;
 }
 .pr-screen {
+  border-radius: 1.5vw;
   width: 90%;
   position: relative;
   transform: rotateY(-13deg) rotateX(-3deg);
@@ -330,7 +331,7 @@ body {
 .pr-touch {
   display: inline-block;
   font-size: min(8vw, 130px);
-  letter-spacing: -0.08em;
+  letter-spacing: -0.045em;
 }
 .pr-social {
   width: fit-content;
@@ -397,7 +398,7 @@ body {
     text-align: center;
   }
   .pr-hero h1 {
-    font-size: clamp(72px, 18vw, 109px);
+    font-size: clamp(62px, 18vw, 109px);
     transform: none;
   }
   .pr-hero p {
