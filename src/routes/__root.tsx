@@ -1,3 +1,4 @@
+import { Missing } from "../portfolio-v2/PortfolioV2";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
@@ -57,6 +58,7 @@ const websiteJsonLd = {
 };
 
 export const Route = createRootRoute({
+  notFoundComponent: Missing,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -65,7 +67,7 @@ export const Route = createRootRoute({
       { name: "description", content: DESCRIPTION },
       { name: "author", content: APP_NAME },
       { name: "robots", content: "index, follow" },
-      { name: "theme-color", content: "#080809" },
+      { name: "theme-color", content: "#ffffff" },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: APP_NAME },
       { property: "og:title", content: TITLE },
@@ -92,7 +94,7 @@ export const Route = createRootRoute({
       },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "stylesheet", href: portfolioOverridesCss },
