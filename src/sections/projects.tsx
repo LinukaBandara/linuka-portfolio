@@ -1,24 +1,32 @@
 import { ArrowUpRight, Github } from "lucide-react";
-import { featuredProjects } from "@/data/projects";
+import { featuredProjects, projects } from "@/data/projects";
 import { Reveal } from "@/components/reveal";
 
-export function Projects() {
+export function Projects({ gallery = false }: { gallery?: boolean }) {
+  const items = gallery ? projects : featuredProjects;
+  const Heading = gallery ? "h1" : "h2";
   return (
     <section id="work" className="section-shell scroll-mt-24 border-t border-white/[0.055]">
       <div className="mx-auto max-w-[1120px]">
         <div className="section-index-row">
-          <span>03</span>
-          <span>Selected work / 2025-2026</span>
+          <span>{gallery ? "01" : "03"}</span>
+          <span>{gallery ? "Project gallery" : "Selected work / 2025-2026"}</span>
         </div>
 
         <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="section-kicker">Featured projects</p>
+            <p className="section-kicker">{gallery ? "All projects" : "Featured projects"}</p>
 
-            <h2 className="section-title">
-              <span className="block">Systems with a</span>
-              <span className="block">visual signature.</span>
-            </h2>
+            <Heading className="section-title">
+              {gallery ? (
+                "Project gallery."
+              ) : (
+                <>
+                  <span className="block">Systems with a</span>
+                  <span className="block">visual signature.</span>
+                </>
+              )}
+            </Heading>
           </div>
 
           <p className="max-w-sm text-sm leading-6 text-zinc-600">
@@ -28,7 +36,7 @@ export function Projects() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          {featuredProjects.map((project, index) => (
+          {items.map((project, index) => (
             <Reveal
               as="article"
               key={project.name}
@@ -100,7 +108,7 @@ export function Projects() {
                   ))}
                 </div>
 
-                <div className="mt-6 flex items-center gap-5 border-t border-white/[0.06] pt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500">
+                <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-white/[0.06] pt-4 font-mono text-[9px] uppercase tracking-[0.14em] text-zinc-500">
                   {project.live && (
                     <a
                       href={project.live}
@@ -112,7 +120,7 @@ export function Projects() {
                     </a>
                   )}
 
-                  {index >= 4 && (
+                  {project.image && (
                     <a
                       href={project.image}
                       aria-label={`Open full screenshot of ${project.name}`}
@@ -141,13 +149,8 @@ export function Projects() {
         </div>
 
         <div className="mt-10 flex justify-center">
-          <a
-            href="https://github.com/LinukaBandara?tab=repositories"
-            target="_blank"
-            rel="noreferrer"
-            className="outline-pill"
-          >
-            View all repositories
+          <a href={gallery ? "/#work" : "/work"} className="outline-pill">
+            {gallery ? "← Back to featured work" : `View all ${projects.length} projects →`}
           </a>
         </div>
       </div>

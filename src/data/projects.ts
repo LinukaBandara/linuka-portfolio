@@ -10,57 +10,9 @@ export type FeaturedProject = {
   tone: string;
 };
 
-export const featuredProjects: FeaturedProject[] = [
+export const projects: FeaturedProject[] = [
   {
     id: "01",
-    name: "DispatchArc",
-    tagline: "Field-service operations platform",
-    description:
-      "A full-stack operations platform modeled around the lifecycle of jobs, customers, scheduling, dispatch, invoicing and payments, with a PostgreSQL-backed API and tenant-aware workflows.",
-    tech: ["ASP.NET Core", "C#", "PostgreSQL", "JWT", "Docker"],
-    live: "https://dispatch-arc-eight.vercel.app/",
-    repo: "https://github.com/LinukaBandara/DispatchArc",
-    image: "/projects/dispatcharc.jpg",
-    tone: "mint",
-  },
-  {
-    id: "02",
-    name: "BGS AgriStock",
-    tagline: "Agricultural inventory intelligence",
-    description:
-      "An inventory-management product shaped around the workflow of a local agricultural-products business, with stock updates, reporting, product management and a frontend demo mode.",
-    tech: ["JavaScript", "Full Stack", "MySQL", "Inventory", "Dashboard"],
-    live: "https://bgs-agri-stock.vercel.app/",
-    repo: "https://github.com/LinukaBandara/BGS-AgriStock",
-    image: "/projects/bgs-agristock.jpg",
-    tone: "green",
-  },
-  {
-    id: "03",
-    name: "Suranga Gems",
-    tagline: "Premium gemstone brand experience",
-    description:
-      "A real client website for a natural gemstone business, taking the project from brief and brand direction through responsive development, deployment and handover.",
-    tech: ["React", "CSS", "Responsive", "Brand UI", "Deployment"],
-    live: "https://surangagems.com",
-    repo: "https://github.com/LinukaBandara/suranga-gems",
-    image: "/projects/suranga-gems.jpg",
-    tone: "sapphire",
-  },
-  {
-    id: "04",
-    name: "ARK II",
-    tagline: "Independent digital studio",
-    description:
-      "The studio platform behind this body of work. A self-directed experiment in typography-led layout, scroll-driven motion, responsive systems and premium digital presentation.",
-    tech: ["React", "Vite", "Motion", "Lenis", "JavaScript"],
-    live: "https://ark-ii.studio",
-    repo: "https://github.com/LinukaBandara/ark-ii",
-    image: "/projects/ark-ii.jpg",
-    tone: "ember",
-  },
-  {
-    id: "05",
     name: "StackPick",
     tagline: "Software discovery and comparison",
     description:
@@ -72,7 +24,19 @@ export const featuredProjects: FeaturedProject[] = [
     tone: "sapphire",
   },
   {
-    id: "06",
+    id: "02",
+    name: "INSYX",
+    tagline: "Customer intelligence dashboard",
+    description:
+      "Explore customer segments, monthly revenue and purchasing patterns in a single dashboard. I built INSYX to practice turning transaction data into useful customer insights.",
+    tech: ["Python", "Pandas", "scikit-learn", "FastAPI", "Next.js"],
+    live: null,
+    repo: null,
+    image: "/projects/insyx.jpg",
+    tone: "ember",
+  },
+  {
+    id: "03",
     name: "Black8 Pool",
     tagline: "Pool and gaming arena bookings",
     description:
@@ -84,55 +48,7 @@ export const featuredProjects: FeaturedProject[] = [
     tone: "green",
   },
   {
-    id: "07",
-    name: "INSYX",
-    tagline: "Customer intelligence dashboard",
-    description:
-      "Explore customer segments, monthly revenue and purchasing patterns in a single dashboard. I built INSYX to practice turning transaction data into useful customer insights.",
-    tech: ["Python", "Pandas", "scikit-learn", "FastAPI", "Next.js"],
-    live: "https://insyx.vercel.app/",
-    repo: null,
-    image: "/projects/insyx.jpg",
-    tone: "ember",
-  },
-  {
-    id: "08",
-    name: "GreenScope AI",
-    tagline: "Plant health analysis",
-    description:
-      "A computer vision project for exploring plant health. Users can upload a leaf photo or use their camera to review possible conditions and confidence scores.",
-    tech: ["ONNX", "Python", "TypeScript"],
-    live: "https://greenscope-ai.vercel.app/",
-    repo: null,
-    image: "/projects/greenscope.jpg",
-    tone: "green",
-  },
-  {
-    id: "09",
-    name: "Aureform",
-    tagline: "Interactive architecture portfolio",
-    description:
-      "An architectural showcase that pairs full-screen photography with interactive spatial studies, lighting controls and chapter navigation.",
-    tech: ["JavaScript", "WebGL", "Blender"],
-    live: "https://aureform.vercel.app/",
-    repo: null,
-    image: "/projects/aureform.jpg",
-    tone: "ember",
-  },
-  {
-    id: "10",
-    name: "Fernora",
-    tagline: "Interactive plant collection",
-    description:
-      "A botanical storefront that invites visitors to browse indoor plants, explore varieties and learn how to care for them.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    live: "https://fernora.vercel.app/",
-    repo: null,
-    image: "/projects/fernora.jpg",
-    tone: "mint",
-  },
-  {
-    id: "11",
+    id: "04",
     name: "ArkPOS ERP",
     tagline: "Retail point of sale",
     description:
@@ -144,7 +60,55 @@ export const featuredProjects: FeaturedProject[] = [
     tone: "sapphire",
   },
   {
-    id: "12",
+    id: "05",
+    name: "Suranga Gems",
+    tagline: "Premium gemstone brand experience",
+    description:
+      "A real client website for a natural gemstone business, taking the project from brief and brand direction through responsive development, deployment and handover.",
+    tech: ["React", "CSS", "Responsive", "Brand UI", "Deployment"],
+    live: "https://surangagems.com",
+    repo: "https://github.com/LinukaBandara/suranga-gems",
+    image: "/projects/suranga-gems.jpg",
+    tone: "sapphire",
+  },
+  {
+    id: "06",
+    name: "BGS AgriStock",
+    tagline: "Agricultural inventory intelligence",
+    description:
+      "An inventory-management product shaped around the workflow of a local agricultural-products business, with stock updates, reporting, product management and a frontend demo mode.",
+    tech: ["JavaScript", "Full Stack", "MySQL", "Inventory", "Dashboard"],
+    live: "https://bgs-agri-stock.vercel.app/",
+    repo: "https://github.com/LinukaBandara/BGS-AgriStock",
+    image: "/projects/bgs-agristock.jpg",
+    tone: "green",
+  },
+  {
+    id: "07",
+    name: "DispatchArc",
+    tagline: "Field-service operations platform",
+    description:
+      "A full-stack operations platform modeled around the lifecycle of jobs, customers, scheduling, dispatch, invoicing and payments, with a PostgreSQL-backed API and tenant-aware workflows.",
+    tech: ["ASP.NET Core", "C#", "PostgreSQL", "JWT", "Docker"],
+    live: "https://dispatch-arc-eight.vercel.app/",
+    repo: "https://github.com/LinukaBandara/DispatchArc",
+    image: "/projects/dispatcharc.jpg",
+    tone: "mint",
+  },
+  {
+    name: "DOMIQ",
+    tagline: "Property intelligence research",
+    description:
+      "I used historical housing transactions to explore how building age, location and nearby services relate to property prices.",
+    tech: ["Python", "scikit-learn", "FastAPI", "Next.js"],
+    live: null,
+    repo: null,
+    image: "/projects/domiq.webp",
+    tone: "green",
+    id: "08",
+  },
+  {
+    id: "09",
     name: "Echo Analytics",
     tagline: "Local customer feedback analysis",
     description:
@@ -155,4 +119,29 @@ export const featuredProjects: FeaturedProject[] = [
     image: "/projects/echo.png",
     tone: "mint",
   },
+  {
+    name: "BMW Experience",
+    tagline: "Interactive automotive showcase",
+    description:
+      "A digital study of the BMW M4 that combines an interactive 3D studio with exterior, interior and performance views.",
+    tech: ["3D", "Web animation"],
+    live: "https://bmw-m-experience-theta.vercel.app/",
+    repo: null,
+    image: "/projects/bmw.jpg",
+    tone: "sapphire",
+    id: "10",
+  },
+  {
+    id: "11",
+    name: "ARK II Studio",
+    tagline: "Independent digital studio",
+    description:
+      "The studio platform behind this body of work. A self-directed experiment in typography-led layout, scroll-driven motion, responsive systems and premium digital presentation.",
+    tech: ["React", "Vite", "Motion", "Lenis", "JavaScript"],
+    live: "https://ark-ii.studio",
+    repo: "https://github.com/LinukaBandara/ark-ii",
+    image: "/projects/ark-ii.jpg",
+    tone: "ember",
+  },
 ];
+export const featuredProjects = projects.slice(0, 7);
