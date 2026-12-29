@@ -4,10 +4,7 @@ import { Reveal } from "@/components/reveal";
 
 export function Projects() {
   return (
-    <section
-      id="work"
-      className="section-shell scroll-mt-24 border-t border-white/[0.055]"
-    >
+    <section id="work" className="section-shell scroll-mt-24 border-t border-white/[0.055]">
       <div className="mx-auto max-w-[1120px]">
         <div className="section-index-row">
           <span>03</span>
@@ -25,8 +22,8 @@ export function Projects() {
           </div>
 
           <p className="max-w-sm text-sm leading-6 text-zinc-600">
-            Websites, interfaces and software products presented as focused
-            case studies, from client work to full-stack systems.
+            Websites, interfaces and software products presented as focused case studies, from
+            client work to full-stack systems.
           </p>
         </div>
 
@@ -49,11 +46,12 @@ export function Projects() {
                     <span />
 
                     <div className="project-browser-address">
-                      {project.name.toLowerCase().replaceAll(" ", "-")}.project
+                      {project.live ? new URL(project.live).hostname : project.name}
                     </div>
                   </div>
 
                   <img
+                    loading="lazy"
                     src={project.image}
                     alt={`${project.name} project preview`}
                     className="project-screenshot"
@@ -69,16 +67,14 @@ export function Projects() {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-mono text-[8px] uppercase tracking-[0.16em] text-emerald-400/65">
-                      Case study 0{index + 1}
+                      Case study {project.id}
                     </p>
 
                     <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.035em] text-white">
                       {project.name}
                     </h3>
 
-                    <p className="mt-1 text-xs text-zinc-600">
-                      {project.tagline}
-                    </p>
+                    <p className="mt-1 text-xs text-zinc-600">{project.tagline}</p>
                   </div>
 
                   {project.live && (
@@ -94,9 +90,7 @@ export function Projects() {
                   )}
                 </div>
 
-                <p className="mt-5 text-sm leading-6 text-zinc-500">
-                  {project.description}
-                </p>
+                <p className="mt-5 text-sm leading-6 text-zinc-500">{project.description}</p>
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (
@@ -118,15 +112,28 @@ export function Projects() {
                     </a>
                   )}
 
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 transition hover:text-white"
-                  >
-                    <Github size={12} />
-                    Source
-                  </a>
+                  {index >= 4 && (
+                    <a
+                      href={project.image}
+                      aria-label={`Open full screenshot of ${project.name}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="transition hover:text-white"
+                    >
+                      Screenshot
+                    </a>
+                  )}
+                  {project.repo && (
+                    <a
+                      href={project.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 transition hover:text-white"
+                    >
+                      <Github size={12} />
+                      Source
+                    </a>
+                  )}
                 </div>
               </div>
             </Reveal>
