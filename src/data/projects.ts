@@ -23,6 +23,7 @@ export const projects: FeaturedProject[] = [
     live: "https://www.stackpick.tech/",
     repo: "https://github.com/LinukaBandara/StackPick",
     image: "/projects/stackpick.jpg",
+    cover: "/projects/covers/stackpick-cover.webp",
     tone: "sapphire",
   },
   {
@@ -48,6 +49,7 @@ export const projects: FeaturedProject[] = [
     live: "https://black8-pool.pages.dev/",
     repo: null,
     image: "/projects/black8.jpg",
+    cover: "/projects/covers/black8-cover.webp",
     tone: "green",
   },
   {
@@ -74,6 +76,7 @@ export const projects: FeaturedProject[] = [
     live: "https://surangagems.com",
     repo: "https://github.com/LinukaBandara/suranga-gems",
     image: "/projects/suranga-gems.jpg",
+    cover: "/projects/covers/suranga-cover.webp",
     tone: "sapphire",
   },
   {
@@ -86,6 +89,7 @@ export const projects: FeaturedProject[] = [
     live: "https://bgs-agri-stock.vercel.app/",
     repo: "https://github.com/LinukaBandara/BGS-AgriStock",
     image: "/projects/bgs-agristock.jpg",
+    cover: "/projects/covers/bgs-cover.webp",
     tone: "green",
   },
   {
@@ -98,6 +102,7 @@ export const projects: FeaturedProject[] = [
     live: "https://dispatch-arc-eight.vercel.app/",
     repo: "https://github.com/LinukaBandara/DispatchArc",
     image: "/projects/dispatcharc.jpg",
+    cover: "/projects/covers/dispatch-cover.webp",
     tone: "mint",
   },
   {
@@ -131,11 +136,12 @@ export const projects: FeaturedProject[] = [
     name: "Melt & Blend",
     tagline: "Motion-led dessert and smoothie experience",
     description:
-      "An original café brand website built around expressive product visuals, flavor-led browsing and cinematic transitions. The interface showcase is awaiting a verified screenshot.",
+      "An original café brand website built around expressive product visuals, flavor-led browsing and cinematic transitions.",
     tech: ["Next.js", "Web animation", "Responsive design"],
     live: null,
     repo: null,
-    image: null,
+    image: "/projects/melt-blend.jpg",
+    cover: "/projects/covers/melt-cover.webp",
     tone: "ember",
   },
   {
@@ -147,6 +153,7 @@ export const projects: FeaturedProject[] = [
     live: "https://bmw-m-experience-theta.vercel.app/",
     repo: null,
     image: "/projects/bmw.jpg",
+    cover: "/projects/covers/bmw-cover.webp",
     tone: "sapphire",
     id: "11",
   },
