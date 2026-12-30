@@ -18,8 +18,13 @@ Portfolio: https://linukabandara.me
 
 - [DispatchArc](https://dispatch-arc-eight.vercel.app/): A business/job management platform built for operational workflows.
 - [Suranga Gems](https://surangagems.com): A premium gemstone business website for Suranga Gems.
-- [ARK II](https://ark-ii.netlify.app/): A premium digital studio and web development portfolio project.
+- [ARK II](https://ark-ii.studio): A premium digital studio and web development portfolio project.
 - [Ceylon Gem Atelier](https://github.com/LinukaBandara/CeylonGemAtelier): A full-stack gemstone business management platform.
+
+- [Wild Root](https://wild-root-seven.vercel.app/): A scroll-driven agricultural storytelling website with an interactive root viewer.
+- [Fernora](https://fernora.vercel.app/): A botanical storefront study with collection filters and a local plant bag.
+- [Aureform](https://aureform.vercel.app/): An architectural experience with a cinematic walkthrough and interactive 3D design study.
+- [Project gallery](https://www.linukabandara.me/work): Additional software and creative projects.
 
 ## Technology
 

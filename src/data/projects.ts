@@ -96,6 +96,18 @@ export const projects: FeaturedProject[] = [
     tone: "mint",
   },
   {
+    id: "08",
+    name: "Wild Root",
+    tagline: "Immersive agricultural storytelling",
+    description:
+      "An original agricultural website exploring the relationship between soil, roots and crops through scroll-driven storytelling, an interactive root viewer and a multi-page editorial experience.",
+    tech: ["HTML", "CSS", "JavaScript", "WebGL"],
+    live: "https://wild-root-seven.vercel.app/",
+    repo: null,
+    image: "/projects/wild-root.jpg",
+    tone: "green",
+  },
+  {
     name: "DOMIQ",
     tagline: "Property intelligence research",
     description:
@@ -105,10 +117,10 @@ export const projects: FeaturedProject[] = [
     repo: null,
     image: "/projects/domiq.webp",
     tone: "green",
-    id: "08",
+    id: "09",
   },
   {
-    id: "09",
+    id: "10",
     name: "Echo Analytics",
     tagline: "Local customer feedback analysis",
     description:
@@ -118,18 +130,6 @@ export const projects: FeaturedProject[] = [
     repo: null,
     image: "/projects/echo.png",
     tone: "mint",
-  },
-  {
-    name: "BMW Experience",
-    tagline: "Interactive automotive showcase",
-    description:
-      "A digital study of the BMW M4 that combines an interactive 3D studio with exterior, interior and performance views.",
-    tech: ["3D", "Web animation"],
-    live: "https://bmw-m-experience-theta.vercel.app/",
-    repo: null,
-    image: "/projects/bmw.jpg",
-    tone: "sapphire",
-    id: "10",
   },
   {
     id: "11",
@@ -143,5 +143,29 @@ export const projects: FeaturedProject[] = [
     image: "/projects/ark-ii.jpg",
     tone: "ember",
   },
+  {
+    id: "12",
+    name: "Fernora",
+    tagline: "Interactive botanical storefront",
+    description:
+      "A responsive indoor-plant storefront with a pointer-responsive botanical hero, category filters, accessible product details and a device-local plant bag. The collection is illustrative; checkout and fulfillment are not connected.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    live: "https://fernora.vercel.app/",
+    repo: null,
+    image: "/projects/fernora.jpg",
+    tone: "green",
+  },
+  {
+    id: "13",
+    name: "Aureform",
+    tagline: "Interactive architecture experience",
+    description:
+      "An architectural design study with a cinematic scroll-controlled walkthrough, real-time 3D exploration, lighting controls and a material palette. The residence is an original imagined design.",
+    tech: ["JavaScript", "WebGL", "Blender"],
+    live: "https://aureform.vercel.app/",
+    repo: null,
+    image: "/projects/aureform.jpg",
+    tone: "ember",
+  },
 ];
-export const featuredProjects = projects.slice(0, 7);
+export const featuredProjects = projects.slice(0, 8);
