@@ -43,33 +43,35 @@ export function Projects({ gallery = false }: { gallery?: boolean }) {
               delay={(index % 2) * 90}
               className={`project-card project-tone-${project.tone} group`}
             >
-              <div className="project-stage">
-                <div className="project-orbit project-orbit-a" />
-                <div className="project-orbit project-orbit-b" />
-
-                <div className="project-device">
-                  <div className="project-browserbar">
-                    <span />
-                    <span />
-                    <span />
-
-                    <div className="project-browser-address">
-                      {project.live ? new URL(project.live).hostname : project.name}
+              {project.image && (
+                <div className="project-stage">
+                  <div className="project-orbit project-orbit-a" />
+                  <div className="project-orbit project-orbit-b" />
+  
+                  <div className="project-device">
+                    <div className="project-browserbar">
+                      <span />
+                      <span />
+                      <span />
+  
+                      <div className="project-browser-address">
+                        {project.live ? new URL(project.live).hostname : project.name}
+                      </div>
                     </div>
+  
+                    <img
+                      loading="lazy"
+                      src={project.image}
+                      alt={`${project.name} project preview`}
+                      className="project-screenshot"
+                    />
                   </div>
-
-                  <img
-                    loading="lazy"
-                    src={project.image}
-                    alt={`${project.name} project preview`}
-                    className="project-screenshot"
-                  />
+  
+                  <span className="project-number">{project.id}</span>
+  
+                  <span className="project-signal">PROJECT BUILD</span>
                 </div>
-
-                <span className="project-number">{project.id}</span>
-
-                <span className="project-signal">PROJECT BUILD</span>
-              </div>
+              )}
 
               <div className="p-5 md:p-6">
                 <div className="flex items-start justify-between gap-4">
@@ -99,6 +101,10 @@ export function Projects({ gallery = false }: { gallery?: boolean }) {
                 </div>
 
                 <p className="mt-5 text-sm leading-6 text-zinc-500">{project.description}</p>
+
+                {!project.image && (
+                  <p className="mt-4 text-xs text-zinc-500">Verified screenshot pending.</p>
+                )}
 
                 <div className="mt-5 flex flex-wrap gap-1.5">
                   {project.tech.map((tech) => (

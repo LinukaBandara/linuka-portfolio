@@ -16,15 +16,22 @@ Portfolio: https://linukabandara.me
 
 ## Selected Projects
 
-- [DispatchArc](https://dispatch-arc-eight.vercel.app/): A business/job management platform built for operational workflows.
-- [Suranga Gems](https://surangagems.com): A premium gemstone business website for Suranga Gems.
-- [ARK II](https://ark-ii.studio): A premium digital studio and web development portfolio project.
-- [Ceylon Gem Atelier](https://github.com/LinukaBandara/CeylonGemAtelier): A full-stack gemstone business management platform.
+Homepage (in display order):
+- [StackPick](https://www.stackpick.tech/): Software discovery and comparison.
+- INSYX: Customer intelligence and segmentation research.
+- [Black8 Pool](https://black8-pool.pages.dev/): Pool and gaming arena bookings.
+- [ArkPOS ERP](https://ark-pos.vercel.app/): Retail point-of-sale interface.
+- [Suranga Gems](https://surangagems.com): Gemstone business website.
+- [BGS AgriStock](https://bgs-agri-stock.vercel.app/): Agricultural inventory management.
+- [DispatchArc](https://dispatch-arc-eight.vercel.app/): Field-service operations platform.
 
-- [Wild Root](https://wild-root-seven.vercel.app/): A scroll-driven agricultural storytelling website with an interactive root viewer.
-- [Fernora](https://fernora.vercel.app/): A botanical storefront study with collection filters and a local plant bag.
-- [Aureform](https://aureform.vercel.app/): An architectural experience with a cinematic walkthrough and interactive 3D design study.
-- [Project gallery](https://www.linukabandara.me/work): Additional software and creative projects.
+Gallery-only projects:
+- DOMIQ: Property intelligence research.
+- Echo Analytics: Local customer feedback analysis.
+- Melt & Blend: Motion-led café website.
+- [BMW M4 Experience](https://bmw-m-experience-theta.vercel.app/): Interactive automotive showcase.
+
+[Full project gallery](https://www.linukabandara.me/work)
 
 ## Technology
 
