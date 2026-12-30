@@ -44,33 +44,56 @@ export function Projects({ gallery = false }: { gallery?: boolean }) {
               className={`project-card project-tone-${project.tone} group`}
             >
               {project.image && (
-                <div className="project-stage">
-                  <div className="project-orbit project-orbit-a" />
-                  <div className="project-orbit project-orbit-b" />
-  
-                  <div className="project-device">
-                    <div className="project-browserbar">
-                      <span />
-                      <span />
-                      <span />
-  
-                      <div className="project-browser-address">
-                        {project.live ? new URL(project.live).hostname : project.name}
-                      </div>
-                    </div>
-  
+                project.cover ? (
+                  <div className={`project-stage product-showcase${project.coverStyle === "terminal" ? " product-showcase-terminal" : ""}`}>
                     <img
+                      src={project.cover}
+                      alt=""
+                      aria-hidden="true"
                       loading="lazy"
-                      src={project.image}
-                      alt={`${project.name} project preview`}
-                      className="project-screenshot"
+                      decoding="async"
+                      className="product-showcase-backdrop"
                     />
+                    <div className="product-showcase-stand" aria-hidden="true" />
+                    <div className="product-showcase-monitor">
+                      <img
+                        src={project.image}
+                        alt={`${project.name} interface capture in an illustrated product setting`}
+                        loading="lazy"
+                        decoding="async"
+                        className="product-showcase-screen"
+                      />
+                    </div>
                   </div>
-  
-                  <span className="project-number">{project.id}</span>
-  
-                  <span className="project-signal">PROJECT BUILD</span>
-                </div>
+                ) : (
+                  <div className="project-stage">
+                    <div className="project-orbit project-orbit-a" />
+                    <div className="project-orbit project-orbit-b" />
+
+                    <div className="project-device">
+                      <div className="project-browserbar">
+                        <span />
+                        <span />
+                        <span />
+
+                        <div className="project-browser-address">
+                          {project.live ? new URL(project.live).hostname : project.name}
+                        </div>
+                      </div>
+
+                      <img
+                        loading="lazy"
+                        src={project.image}
+                        alt={`${project.name} project preview`}
+                        className="project-screenshot"
+                      />
+                    </div>
+
+                    <span className="project-number">{project.id}</span>
+
+                    <span className="project-signal">PROJECT BUILD</span>
+                  </div>
+                )
               )}
 
               <div className="p-5 md:p-6">

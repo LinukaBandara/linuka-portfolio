@@ -7,6 +7,8 @@ export type FeaturedProject = {
   live: string | null;
   repo: string | null;
   image: string | null;
+  cover?: string;
+  coverStyle?: "terminal";
   tone: string;
 };
 
@@ -33,6 +35,7 @@ export const projects: FeaturedProject[] = [
     live: null,
     repo: null,
     image: "/projects/insyx.jpg",
+    cover: "/projects/covers/insyx-cover.webp",
     tone: "ember",
   },
   {
@@ -52,11 +55,13 @@ export const projects: FeaturedProject[] = [
     name: "ArkPOS ERP",
     tagline: "Retail point of sale",
     description:
-      "A retail workspace with PIN-based staff access. The public preview shows the sign-in screen, keeping store operations behind authentication.",
+      "A retail workspace with PIN-based staff access. The public preview shows the sign-in screen, keeping store operations behind authentication. The physical checkout setting is illustrative.",
     tech: ["React", "Vite", "JavaScript"],
     live: "https://ark-pos.vercel.app/",
     repo: "https://github.com/LinukaBandara/ark-pos",
     image: "/projects/arkpos.jpg",
+    cover: "/projects/covers/arkpos-cover.webp",
+    coverStyle: "terminal",
     tone: "sapphire",
   },
   {
@@ -104,6 +109,7 @@ export const projects: FeaturedProject[] = [
     live: null,
     repo: null,
     image: "/projects/domiq.webp",
+    cover: "/projects/covers/domiq-cover.webp",
     tone: "green",
     id: "08",
   },
@@ -117,6 +123,7 @@ export const projects: FeaturedProject[] = [
     live: null,
     repo: null,
     image: "/projects/echo.png",
+    cover: "/projects/covers/echo-cover.webp",
     tone: "mint",
   },
   {
