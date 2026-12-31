@@ -18,7 +18,7 @@ export function Navbar() {
   return <>
     <nav className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-4 sm:pt-4 md:px-7 md:pt-5">
       <div className={cn("nav-shell", scrolled && "nav-shell-scrolled")}>
-        <a href="#top" className="nav-brand" onClick={(e) => { e.preventDefault(); go("top"); }}><img src="/brand/lb-logo.png" alt="Linuka Bandara" width={46} height={34} className="lb-brand-logo" /></a>
+        <a href="#top" className="nav-brand" onClick={(e) => { e.preventDefault(); go("top"); }}><img src="/brand/lb-logo.png?v=emerald" alt="Linuka Bandara" width={46} height={34} className="lb-brand-logo" /></a>
         <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => <a key={link.id} href={`#${link.id}`} className="nav-link" onClick={(e) => { e.preventDefault(); go(link.id); }}>{link.label}</a>)}
           <a href="/resume.pdf" download="Linuka-Bandara-Resume.pdf" className="nav-cta ml-1 hidden lg:inline-flex"><Download size={12} /> Resume</a>

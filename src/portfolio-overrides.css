@@ -213,7 +213,7 @@
   height: auto;
 }
 .nav-brand:focus-visible {
-  outline: 2px solid #f68a24;
+  outline: 2px solid #52df8b;
   outline-offset: 2px;
   border-radius: 5px;
 }
