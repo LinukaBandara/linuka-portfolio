@@ -22,8 +22,7 @@ function Gallery() {
       <nav className="px-3 pt-4 sm:px-6" aria-label="Gallery navigation">
         <div className="nav-shell">
           <a className="nav-brand" href="/">
-            LB
-            <i />
+            <img src="/brand/lb-logo.png" alt="Linuka Bandara" width={46} height={34} className="lb-brand-logo" />
           </a>
           <a className="nav-cta" href="/#work">
             ← Featured work
