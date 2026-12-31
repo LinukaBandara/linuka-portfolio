@@ -121,3 +121,74 @@
   top: 74%;
   bottom: 9%;
 }
+
+
+/* Showcase QA: readable content, dependable rendering and thumb-friendly actions. */
+#work .section-kicker,
+#work .section-index-row,
+#work .section-index-row span,
+#work .text-zinc-600,
+#work .text-zinc-500,
+#work .project-tag {
+  color: #a1a1aa;
+}
+#work .project-card p.font-mono {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #92e5ad;
+}
+#work .project-card .project-tag {
+  font-size: 11px;
+}
+#work .project-card div.font-mono {
+  font-size: 11px;
+  gap: 10px 16px;
+}
+#work .project-card div.font-mono a,
+#work .project-card .project-icon-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+#work .project-card .project-icon-link {
+  min-width: 44px;
+  flex: none;
+  justify-content: center;
+}
+#work .project-card a:focus-visible,
+#work .outline-pill:focus-visible {
+  outline: 2px solid #92e5ad;
+  outline-offset: 3px;
+}
+#work .outline-pill {
+  min-height: 44px;
+}
+#work .project-card[data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: border-color .28s ease, background .28s ease, transform .28s ease;
+  transition-delay: 0ms !important;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #work .project-card[data-reveal]:hover { transform: translateY(-3px); }
+}
+@media (max-width: 767px) {
+  #work .project-card .text-xs {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  #work .project-card .text-sm {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  #work .project-card h3 {
+    overflow-wrap: anywhere;
+  }
+  #work .project-card .project-tag {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  #work .project-card div.font-mono a {
+    padding-inline: 2px;
+  }
+}
