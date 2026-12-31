@@ -1,0 +1,79 @@
+name: Portfolio responsive smoke check
+on:
+  push:
+    branches:
+      - qa/portfolio-responsive-smoke
+permissions:
+  contents: read
+jobs:
+  browser-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install official Playwright Chromium
+        run: |
+          mkdir -p "$RUNNER_TEMP/portfolio-qa"
+          cd "$RUNNER_TEMP/portfolio-qa"
+          npm install --no-audit --no-fund playwright@1.62.0
+          npx playwright install --with-deps chromium
+      - name: Check the public portfolio at four viewport sizes
+        run: |
+          cd "$RUNNER_TEMP/portfolio-qa"
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { chromium } = require('playwright');
+          const base = 'https://www.linukabandara.me';
+          const all = ['StackPick','INSYX','Black8 Pool','ArkPOS ERP','Suranga Gems','BGS AgriStock','DispatchArc','DOMIQ','Echo Analytics','Melt & Blend','BMW M4 Experience'];
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            try {
+              for (const [width,height,mobile] of [[320,740,true],[390,844,true],[768,1024,false],[1366,900,false]]) {
+                const context = await browser.newContext({viewport:{width,height},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,reducedMotion:'reduce'});
+                const page = await context.newPage();
+                const errors = [];
+                page.on('pageerror', e=>errors.push(String(e)));
+                const assetErrors = [];
+                page.on('response', r=>{ if(r.url().startsWith(base + '/projects/') && r.status() >= 400) assetErrors.push(r.status()+' '+r.url()); });
+                const check = async (expected) => {
+                  assert.deepEqual(await page.locator('.project-card h3').allTextContents(),expected);
+                  const cards = page.locator('.project-card');
+                  for (const card of await cards.all()) {
+                    await card.scrollIntoViewIfNeeded();
+                    for (const img of await card.locator('img').all()) {
+                      await img.evaluate(i=>i.decode());
+                      assert(await img.evaluate(i=>i.complete && i.naturalWidth>0));
+                    }
+                    assert(await card.evaluate(e=>{ const r=e.getBoundingClientRect(); return r.left>=-1 && r.right<=document.documentElement.clientWidth+1 && e.scrollWidth<=e.clientWidth+2; }), 'card overflow');
+                  }
+                  const layout = await page.evaluate(()=>({cols:getComputedStyle(document.querySelector('.project-card').parentElement).gridTemplateColumns.split(' ').length,width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,opacity:getComputedStyle(document.querySelector('.project-card')).opacity,tap:getComputedStyle(document.querySelector('.project-icon-link')).minHeight}));
+                  assert.equal(layout.cols,width<768?1:2);
+                  assert(layout.scrollWidth<=layout.width+1,'horizontal page overflow');
+                  assert.equal(layout.opacity,'1','card hidden');
+                  assert.equal(layout.tap,'44px','tap target too small / QA CSS not deployed');
+                  console.log(JSON.stringify({width,height,route:new URL(page.url()).pathname,projects:expected.length,images:await page.locator('.project-card img').count(),layout}));
+                };
+                let response = await page.goto(base+'/', {waitUntil:'domcontentloaded'});
+                assert(response.ok(), 'homepage HTTP '+response.status());
+                if (mobile) {
+                  await page.getByRole('button',{name:'Open menu'}).click();
+                  await page.locator('.mobile-nav-open').getByRole('link',{name:/Projects/}).click();
+                  await page.getByRole('button',{name:'Open menu'}).waitFor();
+                }
+                await check(all.slice(0,7));
+                await page.getByRole('link',{name:/View all 11 projects/}).click();
+                await page.waitForURL('**/work');
+                await check(all);
+                await page.getByRole('link',{name:/Back to featured work/}).click();
+                await page.waitForURL('**/#work');
+                assert.equal(await page.locator('.project-card').count(),7);
+                assert.deepEqual(assetErrors,[]);
+                assert.deepEqual(errors,[]);
+                console.log('PASS '+width+'x'+height+' '+(mobile?'touch/mobile':'desktop/tablet'));
+                await context.close();
+              }
+            } finally { await browser.close(); }
+          })().catch(e=>{console.error(e);process.exit(1)});
+          NODE
