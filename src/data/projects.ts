@@ -57,7 +57,7 @@ export const projects: FeaturedProject[] = [
     name: "ArkPOS ERP",
     tagline: "Retail point of sale",
     description:
-      "A retail workspace with PIN-based staff access. The public preview shows the sign-in screen, keeping store operations behind authentication. The physical checkout setting is illustrative.",
+      "A retail POS and ERP prototype with a multi-branch owner dashboard, sales analytics, inventory alerts, purchasing and register checkout. The dashboard capture shows sample data; the live demo opens at the PIN entry screen.",
     tech: ["React", "Vite", "JavaScript"],
     live: "https://ark-pos.vercel.app/",
     repo: "https://github.com/LinukaBandara/ark-pos",
