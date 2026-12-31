@@ -194,7 +194,7 @@
 }
 
 
-/* The supplied LB mark, extracted directly from Linuka's design reference. */
+/* The supplied LB mark, vector traced from Linuka's design reference. */
 .nav-brand {
   min-width: 44px;
   min-height: 44px;
@@ -217,3 +217,7 @@
   outline-offset: 2px;
   border-radius: 5px;
 }
+
+/* Read each calendar week from top to bottom, in chronological columns. */
+#github .contribution-grid { grid-auto-flow: column; grid-template-rows: repeat(7, minmax(0, 1fr)); }
+#github .contribution-cell.contribution-empty { opacity: .35; }

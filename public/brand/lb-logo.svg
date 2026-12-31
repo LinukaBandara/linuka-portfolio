@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 46 34" width="46" height="34" role="img" aria-label="LB">
+  <defs>
+    <linearGradient id="emerald" x1="0" y1="0" x2="0.22" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#63e99b"/>
+      <stop offset=".52" stop-color="#32cb74"/>
+      <stop offset="1" stop-color="#18994f"/>
+    </linearGradient>
+  </defs>
+  <path fill="#f5f5f3" d="M6.05 10.15H12.0L8.0 25.2H21.0L18.1 30.2H1.65Z"/>
+  <path fill="#f5f5f3" d="M22.9 3.25H36.2C40.75 3.25 43.25 5.92 42.95 9.45C42.69 12.3 40.81 14.55 38.05 16.0C41.2 17.18 42.53 19.57 41.7 23.1C40.7 27.48 36.92 30.2 32.1 30.2H21.0L23.65 25.2H32.05C34.65 25.2 36.3 23.9 36.75 21.65C37.1 19.93 35.82 18.75 33.32 18.75H27.35L29.8 14.1H33.25C35.78 14.1 37.3 12.56 37.64 10.5C37.93 8.73 36.58 7.85 34.5 7.85H21.5Z"/>
+  <path fill="url(#emerald)" d="M6.88 3.25H13.15L11.4 10.15H5.1Z"/>
+  <path fill="url(#emerald)" d="M22.5 12.8H28.55L23.85 21.0H17.3Z"/>
+</svg>

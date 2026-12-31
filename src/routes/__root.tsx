@@ -91,7 +91,7 @@ export const Route = createRootRoute({
         },
       ],
       links: [
-        { rel: "icon", type: "image/png", href: "/favicon.png?v=emerald", sizes: "32x32" },
+        { rel: "icon", type: "image/png", href: "/favicon.png?v=hd", sizes: "32x32" },
         { rel: "canonical", href: pageUrl },
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         {
@@ -106,7 +106,7 @@ export const Route = createRootRoute({
         { rel: "stylesheet", href: appCss },
         { rel: "stylesheet", href: portfolioOverridesCss },
         { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-        { rel: "apple-touch-icon", href: "/__grok/icon-180.png?v=emerald" },
+        { rel: "apple-touch-icon", href: "/__grok/icon-180.png?v=hd" },
       ],
     };
   },

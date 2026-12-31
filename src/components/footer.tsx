@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1120px]">
         <div className="grid gap-10 border-b border-white/[0.06] pb-10 md:grid-cols-[1.3fr_.7fr_.7fr]">
           <div>
-            <div className="footer-mark"><img src="/brand/lb-logo.png?v=emerald" alt="Linuka Bandara" width={46} height={34} className="lb-brand-logo" /></div>
+            <div className="footer-mark"><img src="/brand/lb-logo.svg?v=hd" alt="Linuka Bandara" width={46} height={34} className="lb-brand-logo" /></div>
             <p className="mt-4 max-w-sm text-[16px] leading-7 text-zinc-600">Software engineering, full-stack development and interface craft, built from Sri Lanka for the web.</p>
           </div>
           <div>

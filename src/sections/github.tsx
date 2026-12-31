@@ -3,98 +3,95 @@ import { ArrowUpRight, Github } from "lucide-react";
 import { Reveal } from "@/components/reveal";
 
 const GITHUB_USERNAME = "LinukaBandara";
+const CACHE_KEY = "linuka-github-stats-v2";
+const REFRESH_MS = 5 * 60_000;
 
 interface ContributionDay {
+  date: string;
+  count: number;
   level: number;
 }
 
 interface GithubStatsData {
-  repos: number;
-  stars: number;
-  totalContributions: number;
-  cells: ContributionDay[];
+  repositories: { repos: number; stars: number; updatedAt: string } | null;
+  activity: { totalContributions: number; cells: (ContributionDay | null)[]; updatedAt: string } | null;
 }
 
-async function fetchJson<T>(url: string): Promise<T | null> {
-  const response = await fetch(url, { headers: { Accept: "application/json" } });
-  if (!response.ok) return null;
-  return response.json() as Promise<T>;
-}
-
-async function fetchGithubStats(): Promise<GithubStatsData> {
-  const [user, repos, contribJson] = await Promise.all([
-    fetchJson<{ public_repos?: number }>(
-      `https://api.github.com/users/${GITHUB_USERNAME}`
-    ).catch(() => null),
-    fetchJson<Array<{ stargazers_count?: number }>>(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`
-    ).catch(() => null),
-    fetchJson<{
-      contributions?: Array<{ date: string; count: number; level: number }>;
-    }>(
-      `https://github-contributions-api.jogruber.de/v4/${GITHUB_USERNAME}?y=last`
-    ).catch(() => null),
-  ]);
-
-  const safeRepos = Array.isArray(repos) ? repos : [];
-  const rawDays = Array.isArray(contribJson?.contributions)
-    ? contribJson.contributions
-    : [];
-
-  const sorted = [...rawDays].sort((a, b) => a.date.localeCompare(b.date));
-  const recent = sorted.slice(-154);
-
-  return {
-    repos:
-      typeof user?.public_repos === "number"
-        ? user.public_repos
-        : safeRepos.length,
-    stars: safeRepos.reduce(
-      (sum, repo) => sum + (repo.stargazers_count ?? 0),
-      0
-    ),
-    totalContributions: sorted.reduce(
-      (sum, day) => sum + (day.count ?? 0),
-      0
-    ),
-    cells: recent.map((day) => ({
-      level: Number.isFinite(day.level) ? Math.max(0, Math.min(4, day.level)) : 0,
-    })),
-  };
-}
+const EMPTY_STATS: GithubStatsData = { repositories: null, activity: null };
 
 export function GithubStats() {
-  const [data, setData] = useState<GithubStatsData | null>(null);
+  const [data, setData] = useState<GithubStatsData>(EMPTY_STATS);
+  const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
+    let lastRequest = 0;
+    let controller: AbortController | null = null;
+    let snapshot = EMPTY_STATS;
+    try {
+      const saved = localStorage.getItem(CACHE_KEY);
+      if (saved) {
+        const value = JSON.parse(saved) as GithubStatsData;
+        if (value && ("repositories" in value) && ("activity" in value)) {
+          snapshot = value;
+          setData(snapshot);
+        }
+      }
+    } catch { /* Storage may be disabled. */ }
 
-    fetchGithubStats()
-      .then((result) => {
+    async function update() {
+      if (!active || controller || Date.now() - lastRequest < 60_000) return;
+      lastRequest = Date.now();
+      controller = new AbortController();
+      const timeout = window.setTimeout(() => controller?.abort(), 18000);
+      try {
+        const res = await fetch("/api/github-stats", { signal: controller.signal });
+        if (!res.ok) throw new Error("GitHub data unavailable");
+        const next = await res.json() as GithubStatsData;
         if (!active) return;
-        setData(result);
-        setFailed(result.cells.length === 0);
-      })
-      .catch(() => {
+        snapshot = {
+          repositories: next.repositories ?? snapshot.repositories,
+          activity: next.activity ?? snapshot.activity,
+        };
+        setData(snapshot);
+        setFailed(!next.repositories || !next.activity ||
+          Date.now() - Date.parse(next.repositories?.updatedAt ?? "") > 12 * 60_000 ||
+          Date.now() - Date.parse(next.activity?.updatedAt ?? "") > 12 * 60_000);
+        try { localStorage.setItem(CACHE_KEY, JSON.stringify(snapshot)); } catch { /* Optional cache. */ }
+      } catch {
         if (active) setFailed(true);
-      });
+      } finally {
+        window.clearTimeout(timeout);
+        controller = null;
+        if (active) setLoading(false);
+      }
+    }
 
+    const onVisible = () => {
+      if (document.visibilityState === "visible") void update();
+    };
+    void update();
+    const timer = window.setInterval(onVisible, REFRESH_MS);
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", onVisible);
     return () => {
       active = false;
+      controller?.abort();
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", onVisible);
     };
   }, []);
 
-  const cells =
-    data && data.cells.length > 0
-      ? data.cells
-      : Array.from({ length: 154 }, () => ({ level: 0 }));
-
-  const statusLabel = failed
-    ? "Live data unavailable"
-    : data
-      ? `${data.totalContributions} in the last year`
-      : "Loading live data…";
+  const cells = data.activity?.cells ?? Array.from({ length: 154 }, () => null);
+  const activityTotal = data.activity?.totalContributions;
+  const statusLabel = activityTotal != null
+    ? `${activityTotal.toLocaleString("en-US")} in the last year${failed ? " · cached" : ""}`
+    : loading ? "Loading live data…" : "Activity temporarily unavailable";
+  const repoStatus = data.repositories
+    ? failed ? "Last available GitHub data" : "Public repositories · auto-updating"
+    : loading ? "Connecting to GitHub…" : "Repository data unavailable";
 
   return (
     <section
@@ -127,7 +124,7 @@ export function GithubStats() {
                   <p className="font-display text-lg font-semibold text-white">
                     @{GITHUB_USERNAME}
                   </p>
-                  <p className="text-xs text-zinc-600">GitHub profile</p>
+                  <p className="text-xs text-zinc-600">{repoStatus}</p>
                 </div>
               </div>
 
@@ -139,7 +136,7 @@ export function GithubStats() {
               <div className="mt-6 flex gap-8">
                 <div>
                   <strong className="block font-display text-2xl text-white">
-                    {data ? data.repos : "-"}
+                    {data.repositories?.repos ?? "–"}
                   </strong>
                   <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-zinc-600">
                     Repos
@@ -148,7 +145,7 @@ export function GithubStats() {
 
                 <div>
                   <strong className="block font-display text-2xl text-white">
-                    {data ? data.stars : "-"}
+                    {data.repositories?.stars ?? "–"}
                   </strong>
                   <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-zinc-600">
                     Stars
@@ -167,15 +164,16 @@ export function GithubStats() {
                 <span className="text-right">{statusLabel}</span>
               </div>
 
-              <div className="contribution-scroll" aria-hidden="true">
+              <div className="contribution-scroll" >
                 <div
                   className="contribution-grid"
-                  aria-label="GitHub contribution activity, most recent 22 weeks"
+                  aria-label="GitHub contribution activity, most recent 22 calendar weeks" role="img"
                 >
                   {cells.map((cell, index) => (
                     <span
                       key={index}
-                      className={`contribution-cell level-${cell.level}`}
+                      title={cell ? `${cell.date}: ${cell.count} contributions` : undefined}
+                      className={`contribution-cell ${cell ? `level-${cell.level}` : "contribution-empty"}`}
                     />
                   ))}
                 </div>
