@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Github } from "lucide-react";
 import { Reveal } from "@/components/reveal";
+import { TOTAL_REPOSITORIES } from "@/data/github-repository-total";
 
 const GITHUB_USERNAME = "LinukaBandara";
-const CACHE_KEY = "linuka-github-stats-v2";
+const CACHE_KEY = "linuka-github-stats-v3";
 const REFRESH_MS = 5 * 60_000;
 
 interface ContributionDay {
@@ -90,7 +91,7 @@ export function GithubStats() {
     ? `${activityTotal.toLocaleString("en-US")} in the last year${failed ? " · cached" : ""}`
     : loading ? "Loading live data…" : "Activity temporarily unavailable";
   const repoStatus = data.repositories
-    ? failed ? "Last available GitHub data" : "Public repositories · auto-updating"
+    ? failed ? "Last available GitHub data" : "Total repositories · GitHub activity live"
     : loading ? "Connecting to GitHub…" : "Repository data unavailable";
 
   return (
@@ -136,10 +137,10 @@ export function GithubStats() {
               <div className="mt-6 flex gap-8">
                 <div>
                   <strong className="block font-display text-2xl text-white">
-                    {data.repositories?.repos ?? "–"}
+                    {data.repositories?.repos ?? TOTAL_REPOSITORIES}
                   </strong>
                   <span className="font-mono text-[8px] uppercase tracking-[0.14em] text-zinc-600">
-                    Repos
+                    Total repos
                   </span>
                 </div>
 

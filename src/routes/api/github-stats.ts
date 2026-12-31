@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { TOTAL_REPOSITORIES } from "../../data/github-repository-total";
 
 const USER = "LinukaBandara";
 const REFRESH_MS = 5 * 60_000;
@@ -22,7 +23,6 @@ async function request(url: string, accept = "application/json") {
 }
 
 async function repositoryStats(): Promise<RepositoryStats> {
-  let repos = 0;
   let stars = 0;
   let page = 1;
   while (true) {
@@ -32,13 +32,12 @@ async function repositoryStats(): Promise<RepositoryStats> {
     for (const repo of batch) {
       if (repo.private || repo.owner?.login.toLowerCase() !== USER.toLowerCase()) continue;
       if (!Number.isSafeInteger(repo.stargazers_count)) throw new Error("Invalid star count");
-      repos++;
       stars += repo.stargazers_count;
     }
     if (!res.headers.get("link")?.includes('rel="next"')) break;
     page++;
   }
-  return { repos, stars, updatedAt: new Date().toISOString() };
+  return { repos: TOTAL_REPOSITORIES, stars, updatedAt: new Date().toISOString() };
 }
 
 async function activityStats(): Promise<ActivityStats> {
