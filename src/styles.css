@@ -25,11 +25,14 @@
 .nav-shell-scrolled { border-color:rgba(255,255,255,.12); background:rgba(2,3,2,.82); box-shadow:0 16px 55px rgba(0,0,0,.38); }
 .nav-brand { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:14px; font-weight:700; letter-spacing:.12em; }
 .nav-brand i { width:5px; height:5px; border-radius:50%; background:#52df8b; box-shadow:0 0 12px rgba(82,223,139,.75); }
-.nav-link { border-radius:8px; padding:9px 12px; font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.13em; color:#71717a; transition:.2s ease; }
+.nav-link { white-space:nowrap; border-radius:8px; padding:9px 12px; font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.13em; color:#71717a; transition:.2s ease; }
 .nav-link:hover { background:rgba(255,255,255,.04); color:#fff; }
-.nav-cta { align-items:center; min-height:34px; border:1px solid rgba(82,223,139,.22); border-radius:9px; padding:0 14px; font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:#a7f3c3; transition:.2s ease; }
+.nav-cta { align-items:center; justify-content:center; gap:7px; flex-shrink:0; white-space:nowrap; min-height:34px; border:1px solid rgba(82,223,139,.22); border-radius:9px; padding:0 14px; font-family:var(--font-mono); font-size:12px; text-transform:uppercase; letter-spacing:.12em; color:#a7f3c3; transition:.2s ease; }
+.nav-cta svg { flex:none; display:block; }
+.nav-cta:focus-visible, .nav-link:focus-visible { outline:2px solid #52df8b; outline-offset:3px; }
 .nav-cta:hover { background:rgba(82,223,139,.08); border-color:rgba(82,223,139,.42); }
-.mobile-nav { position:fixed; inset:0; z-index:40; background:rgba(1,2,1,.985); backdrop-filter:blur(18px); transition:.25s ease; }
+.mobile-nav { position:fixed; inset:0; z-index:40; overflow-y:auto; overscroll-behavior:contain; background:rgba(1,2,1,.985); backdrop-filter:blur(18px); transition:.25s ease; }
+.mobile-nav-panel { padding-block:84px 24px; }
 .mobile-nav-open { opacity:1; pointer-events:auto; }
 .mobile-nav-closed { opacity:0; pointer-events:none; }
 .mobile-nav-link { display:flex; align-items:center; border-bottom:1px solid rgba(255,255,255,.07); padding:18px 0; font-family:var(--font-display); font-size:clamp(2rem,11vw,3.2rem); font-weight:650; letter-spacing:-.045em; line-height:1; }
